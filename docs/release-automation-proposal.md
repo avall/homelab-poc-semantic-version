@@ -67,7 +67,7 @@ avmX.Y version (3):**
 Rules:
 
 - **The PR title is the only input.** The repository squashes with title = PR title and a blank body, so branch commits and the PR description never reach `master`.
-- **`!` is the breaking signal.** Conventional Commits also accepts a `BREAKING CHANGE:` footer, but with a blank squash body a footer in the PR description has no effect on the release. Known gap: the `snapshot-version` preview builds its simulated squash commit from the PR title **and** description, so such a footer raises the preview (MAJOR) but not the real release. Keep breaking changes in the title.
+- **`!` is the breaking signal.** Conventional Commits also accepts a `BREAKING CHANGE:` footer, but with a blank squash body a footer in the PR description has no effect on the release, so keep breaking changes in the title. The `snapshot-version` preview simulates the squash commit from the PR title alone, for exactly that reason: it used to append the PR description, which made such a footer raise the preview (MAJOR) above the release it predicted.
 - **The highest bump wins** when one release contains several PRs: `fix` + `feat` + `feat!` gives one MAJOR.
 - **`revert` needs a release rule.** The `conventionalcommits` preset only recognizes git's `Revert "..."` header, so the semantic-release configuration maps `revert` to patch; it also maps `perf` explicitly, which the default rules already release as patch (both verified with `@semantic-release/commit-analyzer` 13.0.1). The GitHub "Revert" button titles PRs `Revert "..."`: rename them to `revert(CK-n): <original subject>`.
 - **A dependency upgrade that fixes a bug or a vulnerability is a `fix`**, so it releases.

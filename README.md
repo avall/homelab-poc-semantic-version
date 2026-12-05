@@ -89,7 +89,7 @@ flowchart LR
 | --- | --- | --- |
 | `fix`, `perf`, `revert` | patch | `2.0.0` → `2.0.1` |
 | `feat` | minor | `2.0.1` → `2.1.0` |
-| `!` after the scope in the PR title (a `BREAKING CHANGE:` footer in the PR description is dropped by the blank squash body) | major | `2.1.0` → `3.0.0` |
+| `!` after the scope in the PR title (a `BREAKING CHANGE:` footer in the PR description is dropped by the blank squash body, and the preview ignores it too) | major | `2.1.0` → `3.0.0` |
 | `docs`, `ci`, `chore`, `test`, `build`, `refactor` | none | — |
 
 ### POM version
@@ -367,8 +367,8 @@ docker compose down -v                                       # stop and wipe Nex
 ## Repository settings
 
 - **Pull requests**: allow squash merging only, default commit message "Pull request title" (title = PR title,
-  blank body); the PR title decides the bump. The snapshot preview also reads the PR description, so keep breaking
-  changes in the title (`!`).
+  blank body); the PR title decides the bump. The snapshot preview simulates that same squash commit from the
+  title alone, so preview and release always agree. Keep breaking changes in the title (`!`).
 - **Ruleset `master`**: require a pull request (squash only); required status checks `pr-title` and `build`
   (`snapshot-version` runs on every PR but is not required); "up to date" off; block force pushes and deletion.
 - **Release commit bypass**: the release pushes `chore(release): X.Y.Z [skip ci]` to `master` with the secret
