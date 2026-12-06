@@ -3,7 +3,7 @@
 # Usage: validate-commit-msg.sh <message-file>   or   ... | validate-commit-msg.sh
 set -euo pipefail
 
-pattern='^(feat|fix|perf|refactor|docs|test|build|ci|chore|revert)\(CK-[0-9]+\)!?: .+'
+pattern='^(feat|fix|perf|refactor|docs|test|build|ci|chore|revert)\((CK-[0-9]+|deps)\)!?: .+'
 
 if [[ $# -gt 0 ]]; then
   message="$(<"$1")"
@@ -29,7 +29,7 @@ fi
 cat >&2 <<EOF
 Invalid commit message: "${first_line}"
 
-Expected: <type>(CK-<number>)[!]: <subject>
+Expected: <type>(CK-<number>)[!]: <subject>   (or scope "deps" for a dependency bump)
 Types:    feat fix perf refactor docs test build ci chore revert
 
 Examples:

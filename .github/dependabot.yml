@@ -1,0 +1,37 @@
+# Keeps the commit-pinned GitHub Actions current. Every third-party `uses:` in this repository
+# points at a full commit SHA with its released version as a trailing comment, so a mutable tag
+# can never move under us. Dependabot bumps the SHA and rewrites that comment.
+#
+# Only github-actions is watched here. Application dependencies are deliberately out of scope.
+version: 2
+
+updates:
+  - package-ecosystem: "github-actions"
+    # `directory: "/"` alone would miss most of the pins in this repository: for GitHub Actions it
+    # searches only `/.github/workflows` and a root `action.yml`, and the third-party actions here
+    # live inside the composite actions under `.github/actions/<name>/action.yml`. `directories`
+    # is the key that accepts a glob, so the second entry covers every composite action, including
+    # the ones added later.
+    directories:
+      - "/"
+      - "/.github/actions/*"
+
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Madrid"
+
+    # The prefix ends in a closing parenthesis, so Dependabot appends the colon itself and the
+    # pull request title satisfies pr-conventions.yml: type `chore`, scope `deps`. `chore` also
+    # keeps semantic-release from cutting a version for a tooling bump, which `fix(deps)` would.
+    commit-message:
+      prefix: "chore(deps)"
+
+    # One grouped pull request instead of one per action.
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+
+    open-pull-requests-limit: 1
